@@ -1,0 +1,84 @@
+Task 1: Create GitHub repository
+What I did: signed in to GitHub and made a new public repository and ticked the Add a README file option.
+Settings: repository name BSCS26094_ICT_project, Public with README
+Problems and fixes: the README option was not ticked at first so I ticked it before clicking Create repository.
+Result: Repository was created
+
+Task 2: Create a text file for API keys
+What I did: made a file called api_keys.txt in notepad so all my keys are in one place
+Settings: Saved only on my laptop
+Problems and fixes: None
+Result: File ready for the keys.
+
+Task 3: Groq account and API key
+What I did: signed up on console.groq.com then went to API Keys and clicked create API Key and copied the key into api_keys.txt straight away because it only shows once
+Settings: kept the default key name
+Problems and fixes: Sign up did not work at first and showed a signup_blocked error then i tried again later and it worked on my own account
+Result was getting my Groq API key
+
+Task 4: Pinecone account and API key
+What I did: signed up on app.pinecone.io on the free starter plan then opened API Keys and copied my key into api_keys.txt
+Settings: Free Starter plan
+Problems and fixes: None
+Result: Got my Pinecone API key
+
+Task 5
+What I did: Signed up on dash.cloudflare.com with my Google account. opened Workers AI and clicked Use REST API. Made a Workers AI API token and copied it and also copied my Account ID from the same page then I looked at the Text Embeddings models in the model catalog and chose bge-large-en-v1.5.
+Settings: free plan, model @cf/baai/bge-large-en-v1.5 which makes 1024 numbers for each text so it matches the Pinecone index dimension 1024
+Problems and fixes: None
+Result: got my Cloudflare API token and Account ID.
+
+Task 6
+What I did: Uploaded PDF_Chatbot.ipynb to Google Colab and renamed it bscs26094_ICT_Lab13.ipynb. Set the runtime to CPU and put my Cloudflare Account ID and API token in section 2, my Pinecone key and index name in section 3 and my Groq key in section 4. Checked that API_URL uses @cf/baai/bge-large-en-v1.5.
+Settings: index name bscs26094-chunk500 in both places in section 3, runtime CPU
+Problems and fixes: the book is big and Cloudflare only takes 100 texts in one request so the original code would not work. I changed section 2 to send the chunks in groups of 100 with a loop.
+Result: Notebook was ready to run.
+
+Task 7
+What I did: Ran the install and import cells then uploaded grokking-deep-learning.pdf and got its text. Then split the text into chunks, made the embeddings with Cloudflare, created the Pinecone index and uploaded the chunks
+Settings: chunk_size 500, chunk_overlap 50, index bscs26094-chunk500, model @cf/baai/bge-large-en-v1.5
+Problems and fixes: Section 2 gave an incomplete input error because some of the code got cut off when I pasted it. I pasted the missing part again and ran it
+Result: 1253 chunks made with 1024 dimensions and stored in Pinecone.
+
+Task 8
+What I did: Replaced the reminder text in section 4 with my own system prompt. I tried to put in the role and goal, the context, the rules and the format of the answer and then I ran section 4
+Settings: My system prompt
+You are a friendly study assistant who helps students understand the concepts with baby steps. Only use the PDF context you are given from the book Grokking Deep Learning to answer. If the answer is not in the PDF, tell the student that it is not in the PDF and do not make up an answer. Keep the answers short and simple and explain step by step with an easy example.
+Problems and fixes: None
+Result: Section 4 ran fine with my prompt.
+
+Task 9
+What I did was for each setup I changed the chunk size and overlap in section 2 and ran it again to make new chunks and embeddings and then I changed the index name in the first section 3 cell and ran both section 3 cells so the chunks went into a new index. Setup B was already done in Task 7 so I only had to do A and C.
+Settings:
+Setup A, chunk size 200, overlap 20, index bscs26094-chunk200, 3288 chunks
+Setup B, chunk size 500, overlap 50, index bscs26094-chunk500, 1253 chunks
+Setup C, chunk size 1000, overlap 100, index bscs26094-chunk1000, 638 chunks
+Problems and fixes: when I ran section 2 for chunk size 200 I got 429 Too Many Requests from Cloudflare. The Workers AI page said 10.58k out of 10k Neurons used today so my free daily limit was finished. I waited till the next day but it still gave 429 even though it showed 0 used. A new token on the same account did not help. In the end I made a new Cloudflare account and used its Account ID and token and then it worked
+Result: all three indexes are showing in my Pinecone dashboard
+
+Task 10
+What I did: added a cell above section 4 with index = pc.Index and the index name. For each setup I changed the name in that cell, ran it, then ran section 4 and section 5 and asked the same question in a new chat. I ran demo.close() before opening the chatbot again. After testing I wrote my report 
+Settings: question asked was What is overfitting and how do we stop it? Indexes bscs26094-chunk200, bscs26094-chunk500 and bscs26094-chunk1000
+Problems and fixes: The first time the chat window only showed error because cloudfare limits got used up again. I made one more Cloudflare account, put its account ID and token in a new cell above section 4 and ran it. I did not run section 2 again because that would make all the embeddings again.
+Result: all three gave an answer. Chunk200 gave the shortest one and only said regularization. Chunk500 had more detail and two ways to stop overfitting. Chunk1000 gave the most complete answer with three ways.
+
+Task 11
+What I did was replaced every real key with a placeholder. 
+Settings: Placeholders YOUR_PINECONE_API_KEY, YOUR_GROQ_API_KEY, YOUR_CLOUDFLARE_API_TOKEN and YOUR_CLOUDFLARE_ACCOUNT_ID
+Problems and fixes: None
+Result: downloaded the notebook with no keys in it
+
+Task 12
+What I did: wrote an entry in this log after each task with what I did
+Settings: file name bscs26094_ICT_log.txt and did not write any API keys in it
+Problems and fixes: None
+Result: log has an entry for every task
+
+Task 13
+What I did: uploaded my notebook, my report PDF and this log to my BSCS26094_ICT_project repository then opened the notebook on GitHub and scrolled through it to check no key was showing. Did not upload api_keys.txt and then pasted the repository link in google classroom
+Settings: Repository BSCS26094_ICT_project, 3 files
+Problems and fixes: none
+Result: all 3 files are in the repository and no keys are visible
+
+
+ 
