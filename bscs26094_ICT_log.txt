@@ -160,6 +160,84 @@ Settings: repository BSCS26094_ICT_project, branch main
 Problems and fixes: none
 Result: new project files are on gitHub without .env and .venv
  
-
+LAB 15
+ 
+Task 1
+what I did: opened my BSCS26094_ICT_project folder in VS Code.I opened antigravity after installing in vs and it used my project folder as the workspace and then I activated the virtual environment and started the backend with uvicorn main:app --reload and opened http://127.0.0.1:8000 to see my old page
+Settings: workspace BSCS26094_ICT_project, backend on http://127.0.0.1:8000
+Problems and fixes: none
+Result: antigravity agent panel opened with my project and the backend was running
+ 
+Task 2
+What I did: wrote my own prompt in the Antigravity agent. I asked it to redesign the frontend in the public folder so it looks clean and modern and also works on a phone. I asked for the html, css and javascript in three separate files called index.html, style.css and script.js and said index.html must not have any css or javascript inside it. I told it to keep talking to the backend in exactly the same way as before and not to create or change any file outside the public folder like main.py, requirements.txt, .env or .gitignore. I also asked it to show me its plan before changing anything
+Settings: prompt typed in the Antigravity agent panel
+Problems and fixes: None
+Result: the agent read my files and showed me a plan
+ 
+task 3
+What I did: read the plan before accepting. It only wanted to change public/index.html and make public/style.css and public/script.js and it kept the same POST /chat request with message and session_id. while working it asked to run some commands that only list or read files, like Get-ChildItem, git status and a syntax check of script.js so I allowed those. When it finished it showed 3 files changed and all 3 were inside public so I clicked accept all 
+Settings: files changed public/index.html, new files public/style.css and public/script.js
+Problems and fixes: the agent told me that main.py only serves index.html at / and has no route for style.css and script.js so they would give 404 when I run it locally. It asked if it should still only change the public folder. i told it yes and not to touch main.py because Vercel serves the public folder by itself
+Result: index.html only has a link to style.css and one line script src="script.js" defer at the end with no style or script code written inside it. no file outside public was changed
+ 
+Task 4
+What I did: opened index.html with Live Server to see the design at http://127.0.0.1:5500/public/index.html then I changed 3 things myself. Change 1 in style.css I changed the accent colours at the top from purple to teal, accent 4338ca to 0f766e, accent-bright 5248e5 to 14b8a6, accent-hover 3730a3 to 115e59 and accent-soft eef2ff to ccfbf1. Change 2 in index.html I used find and replace to change PDF Chatbot to Ayesha's Chatbot in the title and the header. Change 3 in index.html I changed the first starter question button from What is a neural network? to What is overfitting? in both the data-prompt and the button text. After that I asked Antigravity for one more change to make the chat bubbles a little more rounded and not to touch any file outside public. pushed to git
+Settings: Live Server on port 5500
+Problems and fixes: the question cannot be sent on the Live Server page because it cannot reach my backend so I only used it to look at the design
+Result: the page shows Ayesha's Chatbot in teal with my own starter question and rounder chat bubbles
+ 
+Part B
+What I did: opened http://127.0.0.1:8000 with my backend running 
+Settings: backend running with uvicorn main:app --reload
+Problems and fixes: the page showed without the design and I could not send a question. The terminal showed GET /style.css 404 Not Found and GET /script.js 404 Not Found because main.py only serves index.html. I did not change main.py because of the rule of this lab so I tested the full chatbot on vercel instead because Vercel serves the public folder at the main link
+Result: the local page did not pass but the same files worked on vercel in task 10
+ 
+Part C
+What I did: opened a second terminal and ran git status. Then ran git add public, git commit -m "Lab 15: frontend design" and git push. Then opened my repo on GitHub to check it
+Settings: repository BSCS26094_ICT_project branch main
+Problems and fixes: git status showed modified public/index.html and untracked public/script.js and public/style.css and also an untracked __pycache__ folder. Python makes that folder by itself when the server runs and I did not change it and git add public does not add it. .env and .venv did not appear
+Result: the public folder on GitHub has index.html, script.js and style.css and main.py and requirements.txt are in the main folder
+ 
+Task 5
+What I did: went to vercel.com, clicked Sign Up and chose the free Hobby plan
+Settings: hobby plan
+Problems and fixes: I signed up with Google and not with GitHub so vercel was not connected to my GitHub at first. On the new project page I clicked GitHub and authorized Vercel on my GitHub account interstellar2113
+Result: vercel account made and connected to GitHub
+ 
+Task 6
+What I did: on the new project page I clicked install to add the Vercel app on GitHub. I chose Only select repositories and picked BSCS26094_ICT_project and clicked Install. Then I clicked Import next to my repo
+Settings: inly select repositories
+Problems and fixes: the repo was not in the list until I installed the GitHub app
+Result: repo imported and the configure page opened
+ 
+Task 7
+What I did: checked the settings on the configure page and left them as they were
+Settings: project name bscs-26094-ict-project, Application Preset FastAPI, Root Directory ./, build settings not changed, no vercel.json made
+Problems and fixes: None
+Result: vercel found FastAPI by itself
+ 
+Task 8
+What I did: opened Environment Variables. I copied everything in my .env file and pasted it in the first Key box and Vercel split it into 5 rows by itself. i checked each name and that no value had quotes or spaces
+Settings: GROQ_API_KEY, PINECONE_API_KEY, INDEX_NAME, CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN
+Problems and fixes: none
+Result: all 5 variables added
+ 
+Task 9
+What I did: clicked deploy and waited
+Settings: production deployment
+Problems and fixes: None
+Result: it said deployed to production and the preview showed my Ayesha's Chatbot page
+ 
+Task 10
+What I did: clicked visit and opened https://bscs-26094-ict-project.vercel.app. Clicked the What is overfitting? button and then asked the follow up Explain that in simpler words
+Settings: live site on Vercel
+Problems and fixes: the first answer was correct and explained overfitting with an example of a network learning the digit 2. The follow up did not explain my last answer. it started with The passage says and wrote about the book introduction. This is the known limitation because the server memory on Vercel is not permanent, so it forgot my first question and the word that had nothing to point to. Because of that it also leaked the passage words that my Lab 14 guardrail normally stops. the manual says we do not have to fix this so i left it
+result: the design and the chatbot work on the live site and style.css and script.js load there without changing main.py
+part E
+What I did: added this lab 15 entry to my log and added an ai usage report at the end of my report. downloaded the report again as a pdf and replaced the old one in my project folder then ran git add bscs26094_ICT_log.txt bscs26094_ICT_Lab13_Report.pdf, git commit -m "Lab 15: log and AI usage" and git push. submitted my repo link and everythinf required
+settings: log file bscs26094_ICT_log.txt, report file bscs26094_ICT_Lab13_Report.pdf, live link https://bscs-26094-ict-project.vercel.app
+Problems and fixes: none
+Result: log and report pushed to gitHub and the lab submitted
+ 
 
  
